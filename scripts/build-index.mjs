@@ -343,6 +343,46 @@ function assertVariableList(list, context) {
   }
 }
 
+const AUTH_KEYS = new Set(["type", "note", "clientRegistration", "clientSecretRequired", "setupUrl"]);
+const AUTH_REGISTRATION_FIELDS = ["clientRegistration", "clientSecretRequired", "setupUrl"];
+
+function assertAuthRegistration(auth, context) {
+  for (const key of Object.keys(auth)) {
+    if (!AUTH_KEYS.has(key)) throw new Error(`${context}: unexpected property "${key}"`);
+  }
+  if (auth.note !== undefined && (typeof auth.note !== "string" || auth.note.length > 240)) {
+    throw new Error(`${context}.note: must be a string of at most 240 characters`);
+  }
+  if (auth.type !== "oauth") {
+    for (const field of AUTH_REGISTRATION_FIELDS) {
+      if (auth[field] !== undefined) {
+        throw new Error(`${context}.${field}: only valid when auth.type is "oauth"`);
+      }
+    }
+    return;
+  }
+  if (auth.clientRegistration !== undefined && auth.clientRegistration !== "dynamic" && auth.clientRegistration !== "manual") {
+    throw new Error(`${context}.clientRegistration: must be "dynamic" or "manual"`);
+  }
+  const manualRegistration = auth.clientRegistration === "manual";
+  if (auth.clientSecretRequired !== undefined) {
+    if (typeof auth.clientSecretRequired !== "boolean") {
+      throw new Error(`${context}.clientSecretRequired: must be a boolean`);
+    }
+    if (!manualRegistration) {
+      throw new Error(`${context}.clientSecretRequired: only valid when clientRegistration is "manual"`);
+    }
+  }
+  if (auth.setupUrl !== undefined) {
+    if (!manualRegistration) {
+      throw new Error(`${context}.setupUrl: only valid when clientRegistration is "manual"`);
+    }
+    assertSafeHttpsUrl(auth.setupUrl, `${context}.setupUrl`);
+  } else if (manualRegistration) {
+    throw new Error(`${context}.setupUrl: required when clientRegistration is "manual"`);
+  }
+}
+
 function attachDerivedIconUrl(data, derivedIconUrl) {
   const result = {};
   let inserted = false;
@@ -430,6 +470,7 @@ export function validateConnector(data, filename, options = {}) {
     if (!data.auth || typeof data.auth !== "object" || !["oauth", "bearer", "none"].includes(data.auth.type)) {
       throw new Error(`${ctx}: invalid auth object`);
     }
+    assertAuthRegistration(data.auth, `${ctx}.auth`);
     if (data.headers !== undefined) assertVariableList(data.headers, `${ctx}.headers`);
   } else if (data.trustTier === "community-stdio") {
     if (data.transport !== "stdio") throw new Error(`${ctx}: community-stdio must use transport "stdio"`);
