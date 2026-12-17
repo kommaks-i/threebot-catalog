@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "neon",
+  "name": "Neon",
+  "description": "Inspect projects, branches, and schemas, run read-only SQL, and check compute endpoints on Neon Postgres through Neon's hosted MCP server.",
+  "category": "Data",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Neon",
+  "homepage": "https://neon.com",
+  "docsUrl": "https://neon.com/docs/ai/neon-mcp-server",
+  "icon": "v1/icons/neon.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/neon.svg",
+  "tags": ["postgres", "database", "serverless", "branches"],
+  "url": "https://mcp.neon.tech/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Sign in to your Neon account in the browser; the consent screen lets you pick read-only access, tool categories, and one project."
+  }
+}
