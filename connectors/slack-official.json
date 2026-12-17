@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "slack-official",
+  "name": "Slack (Official)",
+  "description": "Read channels and threads, search workspace history, and post messages through Slack's official hosted MCP server.",
+  "category": "Communication",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Slack",
+  "homepage": "https://slack.com",
+  "docsUrl": "https://docs.slack.dev/ai/slack-mcp-server/connect-to-harnesses/",
+  "icon": "v1/icons/slack.svg",
+  "tags": ["slack", "chat", "messages", "team"],
+  "url": "https://mcp.slack.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "manual",
+    "clientSecretRequired": true,
+    "setupUrl": "https://api.slack.com/apps",
+    "note": "Create or reuse an internal Slack app, enable its MCP server feature, add the localhost redirect URLs, then enter its Client ID and Client Secret."
+  }
+}

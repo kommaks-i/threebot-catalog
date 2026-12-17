@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "canva",
+  "name": "Canva",
+  "description": "Find designs and assets, read design content, and hand off edits in Canva through Canva's official MCP server.",
+  "category": "Design",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Canva",
+  "homepage": "https://www.canva.com",
+  "docsUrl": "https://www.canva.dev/docs/apps/mcp/access/",
+  "icon": "v1/icons/canva.svg",
+  "tags": ["canva", "designs", "assets", "graphics"],
+  "url": "https://mcp.canva.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "manual",
+    "clientSecretRequired": true,
+    "setupUrl": "https://www.canva.com/developers/apps",
+    "note": "Create an app in the Canva Developer Portal and turn on Canva MCP, then enter the app's Client ID and Client Secret."
+  }
+}

@@ -66,7 +66,7 @@ Every MCP connector declares an explicit `trustTier`:
 
 The catalog only carries the declarative setup fields, never a client ID or secret. `clientRegistration` is valid only when `auth.type` is `"oauth"`, and `clientSecretRequired` and `setupUrl` are valid only with `"manual"`, and `manual` requires `setupUrl`; CI rejects every other combination instead of ignoring it.
 
-Manual entries should not be listed until Threebot ships the manual registration setup modal. Older Threebot versions ignore these keys, so a listed manual connector would be offered to users who have no way to enter the client credentials it needs.
+`manual` entries require Threebot `v0.1.60` or newer, the first release with the client registration setup modal. Older versions ignore these keys, so a listed manual connector would be offered to users who have no way to enter the client credentials it needs.
 
 ## Bot Template Format (`threebot-template-v2`)
 
