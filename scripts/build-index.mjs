@@ -378,6 +378,8 @@ function assertAuthRegistration(auth, context) {
       throw new Error(`${context}.setupUrl: only valid when clientRegistration is "manual"`);
     }
     assertSafeHttpsUrl(auth.setupUrl, `${context}.setupUrl`);
+  } else if (manualRegistration) {
+    throw new Error(`${context}.setupUrl: required when clientRegistration is "manual"`);
   }
 }
 

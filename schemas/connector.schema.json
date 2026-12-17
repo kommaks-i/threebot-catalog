@@ -148,6 +148,15 @@
           }
         },
         {
+          "if": {
+            "required": ["clientRegistration"],
+            "properties": {
+              "clientRegistration": { "const": "manual" }
+            }
+          },
+          "then": { "required": ["setupUrl"] }
+        },
+        {
           "anyOf": [
             { "not": { "required": ["clientSecretRequired"] } },
             {

@@ -377,6 +377,14 @@ test("OAuth client registration: rejects fields outside manual registration or o
     /protocol "http:" is forbidden/,
   );
   assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "manual" })),
+    /setupUrl: required when clientRegistration is "manual"/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "manual", clientSecretRequired: true })),
+    /setupUrl: required when clientRegistration is "manual"/,
+  );
+  assert.throws(
     () => validate(authWith({ type: "oauth", clientRegistration: "manual", setupUrl: "https://localhost/oauth-apps" })),
     /private, loopback, or metadata host/,
   );

@@ -52,7 +52,7 @@ Every MCP connector declares an explicit `trustTier`:
 `auth.type: "oauth"` connectors obtain an OAuth client in one of two ways:
 
 - **Dynamic (default)** — `clientRegistration` omitted or `"dynamic"`. The MCP endpoint supports dynamic client registration, so Threebot registers itself on first connect and there is nothing for the user to prepare.
-- **Manual** — `clientRegistration: "manual"`. The vendor offers no shared Threebot OAuth app and does not support dynamic registration, so each user creates their own app in the vendor's developer console. Threebot's setup modal collects the resulting client ID, plus a client secret when `clientSecretRequired: true`, before the connector is saved. `setupUrl` must be the public `https://` page where that app is created (same URL rules as `docsUrl`/`homepage`), and `note` should mention scopes, consent screen, and redirect requirements.
+- **Manual** — `clientRegistration: "manual"`. The vendor offers no shared Threebot OAuth app and does not support dynamic registration, so each user creates their own app in the vendor's developer console. Threebot's setup modal collects the resulting client ID, plus a client secret when `clientSecretRequired: true`, before the connector is saved. `setupUrl` is required and must be the public `https://` page where that app is created (same URL rules as `docsUrl`/`homepage`), and `note` should mention scopes, consent screen, and redirect requirements.
 
 ```json
 "auth": {
@@ -64,7 +64,7 @@ Every MCP connector declares an explicit `trustTier`:
 }
 ```
 
-The catalog only carries the declarative setup fields, never a client ID or secret. `clientRegistration` is valid only when `auth.type` is `"oauth"`, and `clientSecretRequired` and `setupUrl` are valid only with `"manual"`; CI rejects every other combination instead of ignoring it.
+The catalog only carries the declarative setup fields, never a client ID or secret. `clientRegistration` is valid only when `auth.type` is `"oauth"`, and `clientSecretRequired` and `setupUrl` are valid only with `"manual"`, and `manual` requires `setupUrl`; CI rejects every other combination instead of ignoring it.
 
 Manual entries should not be listed until Threebot ships the manual registration setup modal. Older Threebot versions ignore these keys, so a listed manual connector would be offered to users who have no way to enter the client credentials it needs.
 
