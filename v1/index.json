@@ -2,8 +2,8 @@
   "schemaVersion": "threebot-catalog-v1",
   "catalogRepo": "swk-tools/threebot-catalog",
   "counts": {
-    "connectors": 18,
-    "officialConnectors": 11,
+    "connectors": 21,
+    "officialConnectors": 14,
     "communityConnectors": 7,
     "templates": 14
   },
@@ -30,6 +30,32 @@
     ]
   },
   "connectors": [
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "airtable",
+      "name": "Airtable",
+      "description": "Read and update records, inspect base schemas, and comment on records across your Airtable bases through Airtable's hosted MCP server.",
+      "category": "Data",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Airtable",
+      "homepage": "https://www.airtable.com",
+      "docsUrl": "https://airtable.com/developers/agents/mcp/getting-started",
+      "icon": "v1/icons/airtable.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/airtable.svg",
+      "tags": [
+        "records",
+        "database",
+        "no-code",
+        "schema"
+      ],
+      "url": "https://mcp.airtable.com/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Sign in to Airtable and choose which bases, workspaces, and interfaces to grant; permissions can be changed later."
+      }
+    },
     {
       "schemaVersion": "threebot-connector-v1",
       "id": "atlassian",
@@ -159,6 +185,58 @@
       "auth": {
         "type": "oauth",
         "note": "Authorize with your Linear workspace account."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "neon",
+      "name": "Neon",
+      "description": "Inspect projects, branches, and schemas, run read-only SQL, and check compute endpoints on Neon Postgres through Neon's hosted MCP server.",
+      "category": "Data",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Neon",
+      "homepage": "https://neon.com",
+      "docsUrl": "https://neon.com/docs/ai/neon-mcp-server",
+      "icon": "v1/icons/neon.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/neon.svg",
+      "tags": [
+        "postgres",
+        "database",
+        "serverless",
+        "branches"
+      ],
+      "url": "https://mcp.neon.tech/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Sign in to your Neon account in the browser; the consent screen lets you pick read-only access, tool categories, and one project."
+      }
+    },
+    {
+      "schemaVersion": "threebot-connector-v1",
+      "id": "netlify",
+      "name": "Netlify",
+      "description": "Create and inspect sites, trigger deploys, read deploy logs, and manage environment variables and DNS through Netlify's hosted MCP server.",
+      "category": "Infrastructure",
+      "trustTier": "official-http-oauth",
+      "transport": "http",
+      "requiresReview": false,
+      "vendor": "Netlify",
+      "homepage": "https://www.netlify.com",
+      "docsUrl": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
+      "icon": "v1/icons/netlify.svg",
+      "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/netlify.svg",
+      "tags": [
+        "deployments",
+        "hosting",
+        "build-logs",
+        "env-vars"
+      ],
+      "url": "https://mcp.netlify.com/mcp",
+      "auth": {
+        "type": "oauth",
+        "note": "Approve the Netlify sign-in prompt in the browser; the grant acts as your Netlify user."
       }
     },
     {

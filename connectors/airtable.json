@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "airtable",
+  "name": "Airtable",
+  "description": "Read and update records, inspect base schemas, and comment on records across your Airtable bases through Airtable's hosted MCP server.",
+  "category": "Data",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Airtable",
+  "homepage": "https://www.airtable.com",
+  "docsUrl": "https://airtable.com/developers/agents/mcp/getting-started",
+  "icon": "v1/icons/airtable.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/airtable.svg",
+  "tags": ["records", "database", "no-code", "schema"],
+  "url": "https://mcp.airtable.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Sign in to Airtable and choose which bases, workspaces, and interfaces to grant; permissions can be changed later."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "netlify",
+  "name": "Netlify",
+  "description": "Create and inspect sites, trigger deploys, read deploy logs, and manage environment variables and DNS through Netlify's hosted MCP server.",
+  "category": "Infrastructure",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Netlify",
+  "homepage": "https://www.netlify.com",
+  "docsUrl": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
+  "icon": "v1/icons/netlify.svg",
+  "iconUrl": "https://raw.githubusercontent.com/swk-tools/threebot-catalog/main/v1/icons/netlify.svg",
+  "tags": ["deployments", "hosting", "build-logs", "env-vars"],
+  "url": "https://mcp.netlify.com/mcp",
+  "auth": {
+    "type": "oauth",
+    "note": "Approve the Netlify sign-in prompt in the browser; the grant acts as your Netlify user."
+  }
+}
