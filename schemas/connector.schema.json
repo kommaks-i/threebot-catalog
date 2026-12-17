@@ -112,8 +112,64 @@
         "note": {
           "type": "string",
           "maxLength": 240
+        },
+        "clientRegistration": {
+          "type": "string",
+          "enum": ["dynamic", "manual"],
+          "description": "OAuth client registration mode. Omitted means \"dynamic\" (dynamic client registration). \"manual\" means each user registers their own OAuth app with the vendor and supplies its client ID and optional client secret."
+        },
+        "clientSecretRequired": {
+          "type": "boolean",
+          "description": "Whether a manual client registration also requires a client secret alongside the client ID. Only valid with clientRegistration \"manual\"."
+        },
+        "setupUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Public HTTPS page where users create their own OAuth app for this connector. Only valid with clientRegistration \"manual\"."
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["type"],
+            "properties": {
+              "type": { "enum": ["bearer", "none"] }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                { "required": ["clientRegistration"] },
+                { "required": ["clientSecretRequired"] },
+                { "required": ["setupUrl"] }
+              ]
+            }
+          }
+        },
+        {
+          "anyOf": [
+            { "not": { "required": ["clientSecretRequired"] } },
+            {
+              "required": ["clientRegistration"],
+              "properties": {
+                "clientRegistration": { "const": "manual" }
+              }
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            { "not": { "required": ["setupUrl"] } },
+            {
+              "required": ["clientRegistration"],
+              "properties": {
+                "clientRegistration": { "const": "manual" }
+              }
+            }
+          ]
+        }
+      ]
     },
     "headers": {
       "type": "array",

@@ -306,3 +306,105 @@ test("--check fails when v1/index.json is stale", async () => {
     await rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("OAuth client registration: accepts dynamic (default) and manual setups", () => {
+  const dynamicDefault = validateConnector(
+    makeHttpConnector({ auth: { type: "oauth", note: "Sign in via OAuth." } }),
+    "acme.json",
+    { verifyLocalIcon: false },
+  );
+  assert.equal(dynamicDefault.auth.clientRegistration, undefined);
+
+  const explicitDynamic = validateConnector(
+    makeHttpConnector({ auth: { type: "oauth", clientRegistration: "dynamic" } }),
+    "acme.json",
+    { verifyLocalIcon: false },
+  );
+  assert.equal(explicitDynamic.auth.clientRegistration, "dynamic");
+
+  const manualWithSecret = validateConnector(
+    makeHttpConnector({
+      auth: {
+        type: "oauth",
+        clientRegistration: "manual",
+        clientSecretRequired: true,
+        setupUrl: "https://developers.acme.example.com/oauth-apps",
+        note: "Create an OAuth app in the Acme developer console and enter its Client ID and Client Secret.",
+      },
+    }),
+    "acme.json",
+    { verifyLocalIcon: false },
+  );
+  assert.equal(manualWithSecret.auth.clientSecretRequired, true);
+
+  const manualPublicClient = validateConnector(
+    makeHttpConnector({
+      auth: {
+        type: "oauth",
+        clientRegistration: "manual",
+        clientSecretRequired: false,
+        setupUrl: "https://developers.acme.example.com/oauth-apps",
+      },
+    }),
+    "acme.json",
+    { verifyLocalIcon: false },
+  );
+  assert.equal(manualPublicClient.auth.clientSecretRequired, false);
+});
+
+test("OAuth client registration: rejects fields outside manual registration or outside auth.type \"oauth\"", () => {
+  const authWith = (auth) => makeHttpConnector({ auth });
+  const validate = (connector) => validateConnector(connector, "acme.json", { verifyLocalIcon: false });
+
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "dynamic", clientSecretRequired: true })),
+    /clientSecretRequired: only valid when clientRegistration is "manual"/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientSecretRequired: true })),
+    /clientSecretRequired: only valid when clientRegistration is "manual"/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "dynamic", setupUrl: "https://developers.acme.example.com/oauth-apps" })),
+    /setupUrl: only valid when clientRegistration is "manual"/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", setupUrl: "https://developers.acme.example.com/oauth-apps" })),
+    /setupUrl: only valid when clientRegistration is "manual"/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "manual", setupUrl: "http://developers.acme.example.com/oauth-apps" })),
+    /protocol "http:" is forbidden/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "manual", setupUrl: "https://localhost/oauth-apps" })),
+    /private, loopback, or metadata host/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "manual", clientRegistration2: "manual" })),
+    /unexpected property "clientRegistration2"/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "pre-registered" })),
+    /clientRegistration: must be "dynamic" or "manual"/,
+  );
+  assert.throws(
+    () => validate(authWith({ type: "oauth", clientRegistration: "manual", clientSecretRequired: "yes" })),
+    /clientSecretRequired: must be a boolean/,
+  );
+
+  for (const field of [
+    { clientRegistration: "manual" },
+    { clientRegistration: "manual", clientSecretRequired: true },
+    { clientRegistration: "manual", setupUrl: "https://developers.acme.example.com/oauth-apps" },
+  ]) {
+    assert.throws(
+      () => validate(authWith({ type: "bearer", ...field })),
+      /only valid when auth.type is "oauth"/,
+    );
+    assert.throws(
+      () => validate(authWith({ type: "none", ...field })),
+      /only valid when auth.type is "oauth"/,
+    );
+  }
+});
