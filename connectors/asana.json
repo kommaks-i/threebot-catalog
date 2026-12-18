@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "asana",
+  "name": "Asana",
+  "description": "Find and update Asana projects, tasks, and comments, and turn goals into tracked work through Asana's official MCP server.",
+  "category": "Development",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Asana",
+  "homepage": "https://asana.com",
+  "docsUrl": "https://developers.asana.com/docs/connecting-mcp-clients-to-asanas-v2-server",
+  "icon": "v1/icons/asana.svg",
+  "tags": ["asana", "tasks", "projects", "project-management"],
+  "url": "https://mcp.asana.com/v2/mcp",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "manual",
+    "clientSecretRequired": true,
+    "setupUrl": "https://developers.asana.com/docs/connecting-mcp-clients-to-asanas-v2-server",
+    "note": "Create an MCP app in the Asana developer console, add the redirect URL, then enter the app's Client ID and Client Secret."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "threebot-connector-v1",
+  "id": "box",
+  "name": "Box",
+  "description": "Search Box files and folders, ask Box AI about a document, and work with shared content through Box's hosted MCP server.",
+  "category": "Knowledge",
+  "trustTier": "official-http-oauth",
+  "transport": "http",
+  "requiresReview": false,
+  "vendor": "Box",
+  "homepage": "https://www.box.com",
+  "docsUrl": "https://developer.box.com/guides/box-mcp/setup",
+  "icon": "v1/icons/box.svg",
+  "tags": ["box", "files", "storage", "documents"],
+  "url": "https://mcp.box.com",
+  "auth": {
+    "type": "oauth",
+    "clientRegistration": "manual",
+    "clientSecretRequired": true,
+    "setupUrl": "https://developer.box.com/guides/box-mcp/setup",
+    "note": "A Box admin enables the MCP server and adds Integration Credentials; enter that Client ID and Client Secret."
+  }
+}
